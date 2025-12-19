@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Наш новогодний столик</title>
+    <style>
+        /* БАЗА СТРАНИЦЫ */
+        :root {
+            --bg-dark: #120f10;
+            --bg-dark-top: #1c1718;
+            --card-bg: #fdf8f2;
+            --card-border: #d0b7a0;
+            --accent-red: #b43333;
+            --accent-red-dark: #8f2525;
+            --accent-gold: #c59b63;
+            --text-main: #4a2f2a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #2e2628 0, transparent 55%),
+                radial-gradient(circle at 20% 80%, #2d1810 0, transparent 55%),
+                radial-gradient(circle at 80% 90%, #23151a 0, transparent 55%),
+                linear-gradient(to bottom, var(--bg-dark-top), var(--bg-dark));
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Лёгкие "звёзды" на фоне */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, #ffffff80 0, transparent 50%),
+                radial-gradient(1px 1px at 30% 40%, #ffffff60 0, transparent 50%),
+                radial-gradient(1px 1px at 70% 10%, #ffffff70 0, transparent 50%),
+                radial-gradient(1px 1px at 90% 50%, #ffffff60 0, transparent 50%);
+            opacity: 0.5;
+            z-index: -1;
+            animation: twinkle 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0%   { opacity: 0.25; }
+            50%  { opacity: 0.7; }
+            100% { opacity: 0.4; }
+        }
+
+        /* СНЕГ */
+        .snow {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #ffffff;
+            font-size: 10px;
+            opacity: 0.9;
+            text-shadow: 0 0 4px rgba(0,0,0,0.6);
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translate3d(0, -10px, 0);
+                opacity: 0.1;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(var(--x-move, 0px), 110vh, 0);
+                opacity: 0.1;
+            }
+        }
+
+        /* ШАПКА */
+        header {
+            text-align: center;
+            padding: 32px 16px 18px;
+        }
+
+        header h1 {
+            margin: 0 0 6px;
+            font-size: 40px;
+            color: var(--card-bg);
+            font-family: "Georgia", "Times New Roman", serif;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: lowercase;
+        }
+
+        header h1 span {
+            display: block;
+            font-size: 18px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #f6e2d0;
+        }
+
+        header p {
+            margin: 4px 0 0;
+            font-size: 15px;
+            color: #f0dfcf;
+        }
+
+        /* ОСНОВНОЙ КОНТЕНТ */
+        main {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto 40px;
+            padding: 0 16px 32px;
+            display: grid;
+            grid-template-columns: 1.6fr 1.1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 880px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 26px;
+            border: 1px solid var(--card-border);
+            box-shadow:
+                0 14px 40px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(255, 255, 255, 0.5);
+            padding: 22px 22px 24px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(18px);
+            animation: cardIn 0.8s ease-out forwards;
+        }
+
+        main .card:nth-of-type(1) { animation-delay: 0.1s; }
+        main .card:nth-of-type(2) { animation-delay: 0.25s; }
+
+        @keyframes cardIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 18px;
+            border: 1px solid rgba(181, 133, 101, 0.35);
+            pointer-events: none;
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 22px;
+            font-family: "Georgia", "Times New Roman", serif;
+            font-weight: 500;
+            color: var(--accent-red-dark);
+            text-align: center;
+        }
+
+        h3 {
+            margin: 18px 0 10px;
+            font-size: 17px;
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* ЛЕВЫЙ БЛОК — МЕНЮ */
+        .simple-list li {
+            padding: 4px 0 4px 20px;
+            position: relative;
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        .simple-list li::before {
+            content: "•";
+            position: absolute;
+            left: 6px;
+            top: 4px;
+            font-size: 14px;
+            color: var(--accent-red);
+        }
+
+        /* ПРАВЫЙ БЛОК — СПИСОК ПРОДУКТОВ */
+        .checklist li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+
+        .checklist label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            width: 100%;
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent-red);
+        }
+
+        .checklist span.text {
+            line-height: 1.35;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .checklist input[type="checkbox"]:checked + span.text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .reset-btn {
+            margin-top: 14px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--accent-red);
+            background: var(--accent-red);
+            color: #fff7f4;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            align-self: center;
+            display: inline-flex;
+            justify-content: center;
+            min-width: 180px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 12px rgba(142, 40, 40, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        .reset-btn:hover {
+            background: var(--accent-red-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(80, 15, 15, 0.5);
+        }
+
+        .reset-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 8px rgba(80, 15, 15, 0.5);
+        }
+
+        /* МАЛЕНЬКИЙ ДЕКОР ВВЕРХУ ПРАВОЙ КАРТОЧКИ */
+        aside.card h2::after {
+            content: "";
+            display: block;
+            width: 72px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent-red), transparent);
+            margin: 6px auto 0;
+        }
+
+        section.card h2::after {
+            content: "";
+            display: block;
+            width: 90px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent-red), transparent);
+            margin: 6px auto 0;
+        }
+    </style>
+</head>
+<body>
+<div class="snow" id="snowContainer"></div>
+
+<header>
+    <h1>
+        winter holidays
+        <span>наш новогодний столик</span>
+    </h1>
+    <p>Тёплое меню для уютной, вкусной и красивой зимней ночи</p>
+</header>
+
+<main>
+    <!-- ЛЕВАЯ КОЛОНКА — МЕНЮ -->
+    <section class="card">
+        <h2>Новогоднее меню</h2>
+
+        <div class="category">
+            <h3>Горячие блюда</h3>
+            <ul class="simple-list">
+                <li>Курица с яблоками</li>
+                <li>Свиная корейка с яблоками</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Салаты</h3>
+            <ul class="simple-list">
+                <li>Цезарь с курицей</li>
+                <li>Салат с крабовыми чипсами</li>
+                <li>Биг Мак салат</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Тарталетки</h3>
+            <ul class="simple-list">
+                <li>Тарталетки суши с крабами</li>
+                <li>Тарталетки «ёлочки» с икрой</li>
+                <li>Тарталетки с крабовым салатом</li>
+                <li>Тарталетки с креветками</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Брускетты горячие</h3>
+            <ul class="simple-list">
+                <li>Брускетта с крабом</li>
+                <li>Брускетта с форелью</li>
+                <li>Брускетта с салатом Цезарь</li>
+                <li>Брускетта с креветками в кисло‑сладком соусе</li>
+                <li>Брускетта с говядиной</li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Ассорти</h3>
+            <ul class="simple-list">
+                <li>Нарезка из сыров и колбас</li>
+                <li>Фруктовая тарелка</li>
+                <li>Морепродукты</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ПРАВАЯ КОЛОНКА — СПИСОК ПРОДУКТОВ -->
+    <aside class="card">
+        <h2>Список продуктов</h2>
+
+        <div class="category">
+            <h3>Мясо и птица</h3>
+            <ul class="checklist">
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="meat-chicken">
+                        <span class="text">Курица целая и филе</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="meat-pork-rib">
+                        <span class="text">Свиная корейка</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="meat-minced">
+                        <span class="text">Фарш свинина‑говядина</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="meat-beef-bruschetta">
+                        <span class="text">Говядина (копчёная/варёная) для брускетт</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="meat-bacon-ham">
+                        <span class="text">Бекон или ветчина</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Рыба и морепродукты</h3>
+            <ul class="checklist">
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="fish-trout">
+                        <span class="text">Форель или сёмга (филе / слабо‑солёная)</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="fish-crab-meat">
+                        <span class="text">Крабовое мясо или крабовые палочки</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="fish-shrimp">
+                        <span class="text">Креветки</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="fish-seafood-mix">
+                        <span class="text">Ассорти морепродуктов</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="fish-caviar">
+                        <span class="text">Красная икра</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Овощи и фрукты</h3>
+            <ul class="checklist">
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-apples">
+                        <span class="text">Яблоки кисло‑сладкие</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-lettuce-mix">
+                        <span class="text">Салат айсберг / микс салатов</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-tomatoes">
+                        <span class="text">Помидоры черри и обычные</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-cucumbers">
+                        <span class="text">Огурцы</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-onion">
+                        <span class="text">Лук репчатый и зелёный</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-garlic">
+                        <span class="text">Чеснок</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-lemons">
+                        <span class="text">Лимоны</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="veg-fruits-mix">
+                        <span class="text">Фрукты (апельсины, мандарины, виноград и др.)</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Сыры, колбасы и хлеб</h3>
+            <ul class="checklist">
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="cheese-mix">
+                        <span class="text">Ассорти сыров (полутвёрдые, мягкие)</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="sausages-mix">
+                        <span class="text">Ассорти колбас и ветчин</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="bread-baguette">
+                        <span class="text">Багет или чиабатта для брускетт</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="bread-tartlets">
+                        <span class="text">Готовые тарталетки</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="bread-croutons">
+                        <span class="text">Сухарики / гренки (по желанию)</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="category">
+            <h3>Прочее и соусы</h3>
+            <ul class="checklist">
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-mayo-sourcream">
+                        <span class="text">Майонез и сметана</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-oils">
+                        <span class="text">Оливковое и растительное масло</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-soy-sauce">
+                        <span class="text">Соевый соус</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-sweet-sour">
+                        <span class="text">Кисло‑сладкий соус</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-caesar">
+                        <span class="text">Соус Цезарь</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-mustard-ketchup">
+                        <span class="text">Горчица, кетчуп</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-spices">
+                        <span class="text">Соль, перец, сухие приправы, кунжут</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-cream-cheese">
+                        <span class="text">Творожный сыр</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-herbs">
+                        <span class="text">Розмарин, тимьян</span>
+                    </label>
+                </li>
+                <li>
+                    <label>
+                        <input type="checkbox" data-id="other-crab-chips">
+                        <span class="text">Крабовые чипсы</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <button class="reset-btn" id="resetChecklist">Сбросить все галочки</button>
+    </aside>
+</main>
+
+<script>
+    (function () {
+        const STORAGE_KEY = 'ny-checklist-2024';
+
+        function loadState() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : {};
+            } catch (e) {
+                console.warn('Не удалось прочитать localStorage', e);
+                return {};
+            }
+        }
+
+        function saveState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Не удалось сохранить в localStorage', e);
+            }
+        }
+
+        const state = loadState();
+        const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"][data-id]');
+
+        checkboxes.forEach(cb => {
+            const id = cb.dataset.id;
+            if (state[id]) cb.checked = true;
+
+            cb.addEventListener('change', () => {
+                state[id] = cb.checked;
+                saveState(state);
+            });
+        });
+
+        const resetBtn = document.getElementById('resetChecklist');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                checkboxes.forEach(cb => cb.checked = false);
+                Object.keys(state).forEach(k => state[k] = false);
+                saveState(state);
+            });
+        }
+    })();
+
+    // Снег
+    (function () {
+        const snowContainer = document.getElementById('snowContainer');
+        if (!snowContainer) return;
+
+        const SNOWFLAKE_COUNT = 80;
+
+        function createSnowflake() {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+
+            const symbols = ['✦', '❅', '❄', '•'];
+            flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            const size = 7 + Math.random() * 10;
+            const startLeft = Math.random() * 100;
+            const duration = 9 + Math.random() * 9;
+            const delay = Math.random() * 10;
+            const xMove = -35 + Math.random() * 70;
+
+            flake.style.left = startLeft + 'vw';
+            flake.style.fontSize = size + 'px';
+            flake.style.animationDuration = duration + 's';
+            flake.style.animationDelay = delay + 's';
+            flake.style.setProperty('--x-move', xMove + 'px');
+
+            snowContainer.appendChild(flake);
+
+            setTimeout(() => flake.remove(), (duration + delay) * 1000);
+        }
+
+        for (let i = 0; i < SNOWFLAKE_COUNT; i++) createSnowflake();
+        setInterval(createSnowflake, 700);
+    })();
+</script>
+</body>
+</html>
